@@ -26,6 +26,30 @@ by swapping saved cookie snapshots. Works in Chrome, Edge, Brave and other Chrom
 - Switching affects **all tabs of that site**, so it is not for using two accounts side by side.
 - Only cookies are swapped by default. Per-site **localStorage sync** is optional (only open tabs of the site are reachable).
 
+## Screenshots
+
+The popup (left) and its account menu (right), then the settings page. These screenshots use test data only.
+
+![Popup and account menu](docs/screenshots/popup-menu-en.png)
+
+![Settings page](docs/screenshots/settings-en.png)
+
+<details>
+<summary>中文界面截图 (Chinese UI)</summary>
+
+![弹窗与账号菜单](docs/screenshots/popup-menu-zh.png)
+
+![设置页](docs/screenshots/settings-zh.png)
+
+</details>
+
+## Download
+
+A packaged zip is available on the project's page:
+[hacktech.top/archives/account-switcher-extension.html](https://hacktech.top/archives/account-switcher-extension.html)
+(the download link there is shown after you leave a comment). You can also build the zip yourself from source with
+`npm run package`, see below.
+
 ## Install (from source)
 
 1. Download or clone this repository.

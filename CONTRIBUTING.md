@@ -6,6 +6,7 @@
 - Never add network requests, remote code, `eval` / `innerHTML` with dynamic data, or new permissions without
   discussing it first; this extension handles login sessions.
 - Never commit real cookies, backup files or screenshots showing account data. Tests use fake values and `*.localhost` / `*.test` hosts.
+  Screenshots in `docs/screenshots/` must use fake `example.*` data only.
 - UI strings live in `_locales/<lang>/messages.json` (`en` is the default, `zh_CN` is complete). Never hard-code
   user-visible text: use `t('key', ...subs)` from `i18n.js` in code and `data-i18n*` attributes in HTML. Add a key to
   **every** locale; a new language is a new `_locales/<code>/messages.json`.
