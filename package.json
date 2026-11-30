@@ -1,0 +1,13 @@
+{
+  "name": "account-switcher",
+  "version": "0.1.0",
+  "description": "Chromium MV3 extension: one-click switching between several logins of the same website by swapping cookie snapshots.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/lib.test.mjs",
+    "e2e": "./test/e2e/run.sh",
+    "package": "./tools/package.sh"
+  }
+}

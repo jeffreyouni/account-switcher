@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title data-i18n="optTitle">Account Switcher · Settings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#ffffff; --panel:#f8fafc; --fg:#0f172a; --muted:#64748b; --line:#e2e8f0; --accent:#2563eb; --danger:#dc2626; --ok:#16a34a; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f172a; --panel:#111c33; --fg:#e2e8f0; --muted:#94a3b8; --line:#243049; --accent:#3b82f6; --danger:#f87171; --ok:#4ade80; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:15px; margin:0 0 8px; }
+  .sub { color:var(--muted); margin-bottom:20px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  p { margin:6px 0; } .muted { color:var(--muted); font-size:13px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+  input[type=password], input[type=text] { padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); font:inherit; min-width:200px; }
+  button { font:inherit; color:inherit; padding:7px 14px; border:1px solid var(--line); border-radius:8px; background:var(--bg); cursor:pointer; }
+  button:hover:not(:disabled) { border-color:var(--accent); }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  .msg { margin-top:8px; padding:8px 10px; border-radius:8px; font-size:13px; background:var(--bg); border:1px solid var(--line); white-space:pre-wrap; }
+  .msg.err { color:var(--danger); border-color:var(--danger); } .msg.ok { color:var(--ok); border-color:var(--ok); }
+  table { width:100%; border-collapse:collapse; } td, th { text-align:left; padding:6px 4px; border-bottom:1px solid var(--line); font-size:13px; }
+  kbd { background:var(--bg); border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; padding:1px 6px; font:12px ui-monospace,Menlo,monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1 data-i18n="optTitle">Account Switcher · Settings</h1>
+  <div class="sub" data-i18n="optSub"></div>
+
+  <section>
+    <h2 data-i18n="optExportH"></h2>
+    <p class="muted"><span data-i18n="optExportNote1"></span><b data-i18n="optExportNoteBold"></b><span data-i18n="optExportNote2"></span></p>
+    <div class="row">
+      <input type="password" id="expPass" data-i18n-placeholder="optExpPassPh" autocomplete="new-password">
+      <input type="password" id="expPass2" data-i18n-placeholder="optExpPass2Ph" autocomplete="new-password">
+      <button class="primary" id="export" data-i18n="optExport"></button>
+    </div>
+    <div id="expMsg"></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="optImportH"></h2>
+    <p class="muted" data-i18n="optImportNote"></p>
+    <div class="row">
+      <input type="file" id="file" accept=".json,application/json">
+      <input type="password" id="impPass" data-i18n-placeholder="optImpPassPh" autocomplete="off">
+      <button id="preview" data-i18n="optPreview"></button>
+    </div>
+    <div id="impMsg"></div>
+    <div class="row"><button class="primary" id="doImport" data-i18n="optDoImport" disabled></button></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="optStorageH"></h2>
+    <p id="usage" class="muted">…</p>
+    <table id="sites"><thead><tr><th data-i18n="optColSite"></th><th data-i18n="optColAccounts"></th><th data-i18n="optColSync"></th></tr></thead><tbody></tbody></table>
+    <p class="muted" data-i18n="optSyncNote"></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="optShortcutsH"></h2>
+    <p><span data-i18n="optScDefault"></span> <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>→</kbd> <span data-i18n="optScNext"></span> <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>←</kbd> <span data-i18n="optScPrev"></span></p>
+    <p class="muted" data-i18n="optContextNote"></p>
+    <div class="row"><button id="shortcuts" data-i18n="optShortcutsBtn"></button></div>
+  </section>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

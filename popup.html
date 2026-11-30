@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg:#ffffff; --panel:#f8fafc; --fg:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --accent:#2563eb; --accent-fg:#ffffff; --hover:#f1f5f9; --sel:#dbeafe;
+    --danger:#dc2626; --err-bg:#fee2e2; --err-fg:#991b1b; --warn-bg:#fef3c7; --warn-fg:#92400e; --shadow:0 8px 24px rgba(15,23,42,.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0f172a; --panel:#111c33; --fg:#e2e8f0; --muted:#94a3b8; --line:#243049;
+      --accent:#3b82f6; --hover:#1a2742; --sel:#1e3a6e; --danger:#f87171;
+      --err-bg:#3f1d1d; --err-fg:#fca5a5; --warn-bg:#3b2f0b; --warn-fg:#fcd34d; --shadow:0 8px 24px rgba(0,0,0,.5);
+    }
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  html, body { margin:0; max-height:600px; }
+  body { width:360px; display:flex; flex-direction:column; background:var(--bg); color:var(--fg);
+         font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  input { font:inherit; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 10px; outline:none; min-width:0; }
+  input:focus { border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+
+  /* header */
+  header { padding:12px 12px 10px; border-bottom:1px solid var(--line); background:var(--panel); }
+  .cur { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .cur-main { flex:1; min-width:0; }
+  .site { font-weight:600; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .hint { color:var(--muted); font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .chip { border:1px dashed var(--line); background:transparent; color:var(--muted); border-radius:999px; padding:3px 10px; font-size:12px; white-space:nowrap; }
+  .chip:hover { border-color:var(--accent); color:var(--accent); }
+  .chip.set { border-style:solid; background:var(--bg); color:var(--fg); }
+  #q { width:100%; }
+
+  /* avatars */
+  .av { width:32px; height:32px; border-radius:50%; flex:none; display:grid; place-items:center; color:#fff; font-weight:600; font-size:14px; }
+  .row .av { width:28px; height:28px; font-size:12px; }
+
+  /* list */
+  main { flex:1; min-height:0; overflow:auto; }
+  .banner { margin:10px 12px 0; padding:8px 10px; border-radius:8px; background:var(--warn-bg); color:var(--warn-fg); font-size:12px; cursor:pointer; }
+  .banner.err { background:var(--err-bg); color:var(--err-fg); margin:8px 12px 0; }
+  .empty { padding:18px 14px; color:var(--muted); text-align:center; }
+  .title { padding:10px 12px 4px; font-size:11px; letter-spacing:.04em; color:var(--muted); text-transform:uppercase; }
+  .row { display:flex; align-items:center; gap:10px; padding:7px 12px; cursor:pointer; position:relative; }
+  .row:hover, .row.sel { background:var(--hover); }
+  .row.sel { background:var(--sel); }
+  .row.active .av { box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+  .row.active { cursor:default; }
+  .txt { flex:1; min-width:0; }
+  .name { font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .meta { color:var(--muted); font-size:11px; }
+  .badge { font-size:11px; color:var(--accent); background:color-mix(in srgb, var(--accent) 14%, transparent); padding:1px 8px; border-radius:999px; }
+  .acts { display:flex; gap:2px; opacity:0; }
+  .row:hover .acts, .row.sel .acts, .row.confirming .acts { opacity:1; }
+  .ib { border:0; background:none; color:var(--muted); width:24px; height:24px; border-radius:6px; font-size:14px; line-height:1; }
+  .ib:hover { background:var(--line); color:var(--fg); }
+  .ib.del:hover { color:var(--danger); }
+  .row input.rn { flex:1; padding:3px 8px; }
+  .cf { font-size:12px; color:var(--muted); margin-right:4px; align-self:center; }
+  .mini { border:1px solid var(--line); background:var(--bg); border-radius:6px; padding:2px 8px; font-size:12px; }
+  .mini.danger { background:var(--danger); border-color:var(--danger); color:#fff; }
+
+  .grp { display:flex; align-items:center; gap:6px; padding:9px 12px 5px; font-weight:600; font-size:12px; cursor:pointer; border-top:1px solid var(--line); margin-top:6px; }
+  .grp .chev { color:var(--muted); width:10px; font-size:10px; }
+  .grp .cnt { color:var(--muted); font-weight:400; }
+  .grp .sp { flex:1; }
+  .grp .ib { opacity:0; width:22px; height:22px; }
+  .grp:hover .ib { opacity:1; }
+  .grp input { padding:2px 8px; flex:1; }
+  .sec { display:flex; justify-content:space-between; align-items:center; padding:5px 12px 2px 24px; color:var(--muted); font-size:11px; }
+  .sec .chip { padding:0 8px; font-size:11px; opacity:0; }
+  .sec:hover .chip, .sec .chip.set { opacity:1; }
+  .grouped .row { padding-left:24px; }
+  .gear { width:28px; height:28px; font-size:16px; }
+  .pin { color:#f59e0b; font-size:12px; }
+  .tag { font-weight:500; }
+  .tag.bad { color:var(--danger); }
+  .tag.warn { color:var(--warn-fg); }
+  .swatches { display:flex; flex-wrap:wrap; gap:6px; padding:6px 8px; align-items:center; }
+  .swatch { width:20px; height:20px; border-radius:50%; border:2px solid transparent; padding:0; }
+  .swatch.on { border-color:var(--fg); }
+  .swatch.none { width:auto; height:20px; border-radius:10px; border:1px solid var(--line); background:var(--bg); padding:0 8px; font-size:11px; }
+  .mi.danger { color:var(--danger); }
+  .newg .btn { padding:4px 10px; }
+  .sec.ing .chip.set { opacity:0; }
+  .sec.ing:hover .chip { opacity:1; }
+
+  /* footer */
+  footer { padding:10px 12px 12px; border-top:1px solid var(--line); background:var(--panel); display:grid; gap:8px; }
+  .save { display:flex; gap:6px; }
+  .save input { flex:1; }
+  .btn { border:1px solid var(--line); background:var(--bg); border-radius:8px; padding:7px 10px; }
+  .btn:hover:not(:disabled) { background:var(--hover); }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:var(--accent-fg); font-weight:500; }
+  .btn.primary:hover:not(:disabled) { background:var(--accent); filter:brightness(1.08); }
+  .btn.danger { background:var(--danger); border-color:var(--danger); color:#fff; }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .opt { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:12px; cursor:pointer; }
+  .opt input { padding:0; margin:0; }
+  #confirm { display:grid; gap:8px; }
+  #confirm p { margin:0; color:var(--muted); font-size:12px; }
+
+  /* popovers */
+  .menu { position:fixed; z-index:20; min-width:180px; max-width:260px; max-height:380px; overflow:auto; background:var(--bg); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow); padding:4px; }
+  .mi { display:flex; align-items:center; gap:8px; width:100%; border:0; background:none; text-align:left; padding:7px 10px; border-radius:6px; }
+  .mi:hover { background:var(--hover); }
+  .mi .ck { width:12px; color:var(--accent); }
+  .mi.muted { color:var(--muted); }
+  .sep { height:1px; background:var(--line); margin:4px 2px; }
+  .newg { display:flex; gap:6px; padding:4px; }
+  .newg input { flex:1; padding:5px 8px; }
+  #toast { display:flex; align-items:center; gap:10px; position:fixed; left:50%; bottom:12px; transform:translateX(-50%); max-width:330px; background:#0f172a; color:#fff; padding:7px 12px; border-radius:8px; font-size:12px; box-shadow:var(--shadow); z-index:30; }
+  #toast button { border:0; background:rgba(255,255,255,.18); color:#fff; border-radius:6px; padding:2px 10px; font-weight:600; }
+  #toast button:hover { background:rgba(255,255,255,.3); }
+  #toast.err { background:var(--danger); }
+</style>
+</head>
+<body>
+  <header>
+    <div class="cur">
+      <div class="av" id="curAv"></div>
+      <div class="cur-main"><div class="site" id="site">…</div><div class="hint" id="hint"></div></div>
+      <button class="chip" id="grp" hidden></button>
+      <button class="ib gear" id="gear" data-i18n-title="popupGearTitle">⚙</button>
+    </div>
+    <input id="q" type="search" data-i18n-placeholder="popupSearchPh" autocomplete="off">
+  </header>
+
+  <div class="banner err" id="status" hidden data-i18n-title="popupStatusTitle"></div>
+
+  <main id="main">
+    <div id="curSec"></div>
+    <div id="others"></div>
+    <div class="empty" id="none" hidden data-i18n="popupNoMatch"></div>
+  </main>
+
+  <footer id="foot" hidden>
+    <div id="actions" style="display:grid;gap:8px">
+      <div class="save">
+        <input id="name" data-i18n-placeholder="popupNamePh" maxlength="30">
+        <button class="btn primary" id="save" data-i18n="popupSave"></button>
+      </div>
+      <div class="two">
+        <button class="btn" id="blank" data-i18n-title="popupBlankTitle" data-i18n="popupBlank"></button>
+        <button class="btn" id="clear" data-i18n-title="popupClearTitle" data-i18n="popupClear"></button>
+      </div>
+      <label class="opt" data-i18n-title="popupSyncTitle"><input type="checkbox" id="sync"> <span data-i18n="popupSync"></span></label>
+      <label class="opt"><input type="checkbox" id="wipe"> <span data-i18n="popupWipe"></span></label>
+    </div>
+    <div id="confirm" hidden>
+      <p id="confirmText"></p>
+      <div class="two">
+        <button class="btn danger" id="confirmOk" data-i18n="popupConfirmClear"></button>
+        <button class="btn" id="confirmNo" data-i18n="btnCancel"></button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="menu" id="menu" hidden></div>
+  <div id="toast" hidden></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

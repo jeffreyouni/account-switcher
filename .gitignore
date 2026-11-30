@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+*.zip
+dist/
+*.dat
+# exported backups contain live login sessions: never commit them
+cookie-switcher-backup*.json
+*backup*.json
